@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en" data-mode="city">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbf8ee">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>The Long Way Back · Three-map preview</title>
+<style>:root {
+  color-scheme:light;
+  --paper:#fbf8ee; --cream:#fffdf5; --ink:#142f38; --muted:#485f60; --line:#bdc5b9;
+  --red:#ce4122; --gold:#ffd161; --blue:#075a86; --teal:#006a61;
+  --serif:Georgia,'Times New Roman',serif; --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  font:16px/1.42 var(--sans); color:var(--ink); background:var(--paper);
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+[hidden],.symbols{display:none!important}
+html{min-width:300px}
+body,h1,h2,h3,p,ul,ol{margin:0}
+body{padding:0 max(4vw,20px) max(1rem,env(safe-area-inset-bottom));overscroll-behavior-y:none}
+button,a{color:inherit;touch-action:manipulation}
+button{font:inherit;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:.48em;cursor:pointer;background:none;border:0;padding:0;border-radius:4px;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:active:not(:disabled){transform:translateY(1px)}
+a{color:var(--blue);text-underline-offset:3px}
+svg{display:block;flex-shrink:0}
+.ic{display:inline-block;vertical-align:middle;width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sheet{max-width:1310px;margin:0 auto}
+.mast,.series,.mast nav,.map-head,.map-foot,.legend,.legend span,footer,.dialog-heading,.row-link,.recap-total,.score,.score-item,.finish-actions{display:flex;align-items:center}
+.mast,.map-foot,footer,.dialog-heading{justify-content:space-between}
+.mast{min-height:clamp(63px,8.1svh,88px);border-bottom:2px solid var(--ink)}
+.series{gap:15px;font:700 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.095em}
+.series i{height:1px;width:24px;background:var(--ink)}
+.series svg{width:42px;height:auto;aspect-ratio:44/38}
+.mast nav{gap:30px}
+.mast nav button{min-height:40px;font-size:15px;letter-spacing:-.02em}
+.mast nav .ic{font-size:17px}
+[data-mode=practice] #edition{color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);grid-template-areas:'story board' 'actions board';grid-template-rows:auto 1fr;column-gap:clamp(42px,6vw,92px);margin:clamp(22px,4svh,50px) 0;align-items:start}
+.hero{grid-area:story;container-type:inline-size}
+.vista{width:94%;height:auto;max-height:clamp(95px,18svh,192px);margin:0 auto 5.4cqw}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.058em;word-spacing:.015em;line-height:1;font-size:min(20.5cqw,10.65svh);white-space:nowrap}
+h1 em{font-weight:700;color:var(--red);letter-spacing:-.064em}
+.intro{margin-top:6.5cqw;font-size:clamp(18px,5.3cqw,23px);line-height:1.42;letter-spacing:-.027em;max-width:25em;text-wrap:balance}
+.letter{font:bold .76em/1 var(--sans);display:inline-flex;align-items:center;justify-content:center;width:1.4em;aspect-ratio:1;border-radius:50%;background:var(--ink);color:white;vertical-align:.076em}
+.letter.a{background:var(--red);border-radius:4px}
+.console{grid-area:actions;margin-top:clamp(16px,3.2svh,34px);min-width:0}
+.score{border-top:1.5px solid var(--ink);padding:clamp(13px,2svh,24px) 0;gap:clamp(14px,1.95vw,28px);line-height:1}
+.score-item{gap:9px}
+.score-item+.score-item{border-left:1px solid var(--line);padding-left:clamp(14px,1.95vw,28px)}
+.score strong{font-size:clamp(30px,3.12vw,46px);font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.score-item span,#mapNo,.micro{font:700 13px/1.15 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+#tracker{display:flex;gap:4px;align-items:center;justify-content:flex-end;flex-wrap:wrap;flex:1;min-width:0}
+#tracker i{display:block;width:clamp(7px,.72vw,11px);height:11px;border:1.4px solid var(--ink);border-radius:50%}
+#tracker i.done{background:var(--blue)}
+#tracker i.extra{background:var(--red);border-radius:1px}
+#tracker small{font:700 13px/1 var(--mono)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.control{font-weight:650;padding:0 13px;height:49px;font-size:16px;letter-spacing:-.02em;border:1.5px solid var(--ink);border-radius:6px;white-space:nowrap;transition:background-color .14s}
+.control:disabled{color:#697b78;border-color:#9daaa2}
+.ink{background:var(--ink);color:var(--cream)}
+.ink .ic{stroke-width:2}
+#hintButton .ic{color:var(--gold)}
+#message,.finished p{font-size:15px;line-height:1.43;color:var(--muted);letter-spacing:-.009em}
+#message{margin-top:16px;min-height:2.86em}
+#message b{color:var(--ink);font-weight:650}
+#message.suggest{color:#764407}
+.dot-gold{display:inline-flex;vertical-align:.05em;align-items:center;justify-content:center;width:1.43em;height:1.43em;border-radius:50%;border:1.5px solid var(--ink);background:var(--gold);font-size:.83em;font-weight:800;color:var(--ink)}
+.finished h3{font:bold clamp(23px,2vw,32px)/1.05 var(--serif);letter-spacing:-.04em;margin-bottom:5px}
+.finished.perfect h3{color:var(--teal)}
+.finish-actions{gap:10px;margin-top:15px}
+.finish-actions .control{flex:1}
+.finish-actions .ink{flex:1.4}
+.board{grid-area:board;min-width:0;overflow:hidden;background:var(--cream);border:1.7px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 #1a393521;align-self:stretch;display:flex;flex-direction:column}
+.map-head{min-height:clamp(60px,8svh,78px);padding:10px 22px;gap:22px;border-bottom:1.3px solid var(--ink)}
+.pick{height:36px;padding:0 11px;border:1px solid #aab8ad;gap:9px;background:#f7f5eb}
+#mapNo{white-space:nowrap;font-size:13px}
+.pick .ic{width:14px;stroke-width:2.4}
+.map-head h2{min-width:0;font:700 clamp(23px,2.12vw,34px)/1.06 var(--serif);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
+.north{width:22px;height:42px;margin-left:auto}
+.plot{position:relative;flex:1;min-height:clamp(435px,min(52vw,100svh - 254px),720px);background:#e6ebde;isolation:isolate;overflow:hidden}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#map text{font-family:var(--sans);cursor:inherit;pointer-events:none}
+#map .street-name{font-weight:650;fill:#3d5658}
+#map .marker-letter{font-weight:750}
+#map .stop,#map .road-hit{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#map .stop .focus-ring{opacity:0}
+#map .stop:focus-visible .focus-ring,#map .stop.is-hot .focus-ring{opacity:1}
+#map .stop:active .disc{fill:#ffbb17}
+#map .route-path{stroke:var(--blue)}
+#map .arrived{animation:arrive .27s ease-out both;transform-box:fill-box;transform-origin:center}
+#map .hint-ring{animation:pulse 1.9s ease-in-out infinite}
+@keyframes arrive{from{transform:scale(.72)}60%{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.42}}
+.map-foot{min-height:56px;padding:6px 22px;gap:12px;border-top:1.3px solid var(--ink);font-size:14px}
+.legend{gap:clamp(12px,1.65vw,30px)}
+.legend span{gap:7px;white-space:nowrap}
+.legend .ic{width:26px;height:15px}
+.out{color:var(--red)}
+.trail{color:var(--blue)}
+#listMoves{min-height:36px;white-space:nowrap;font-size:14px;gap:6px;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid #96a9a2;padding-top:14px;gap:10px;color:var(--muted);font-size:13px;line-height:1.4;letter-spacing:.005em}
+dialog{color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:0;box-shadow:0 18px 100px #11252655;width:min(92vw,525px);max-width:none;max-height:90svh;overscroll-behavior:contain}
+dialog::backdrop{background:#102b32a8}
+.dialog-side{padding:25px 28px 28px}
+.dialog-heading{position:sticky;top:0;background:var(--paper);z-index:2;gap:15px;align-items:start;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.dialog-heading h2{font:bold 34px/1.1 var(--serif);letter-spacing:-.045em}
+.dialog-heading button{width:36px;height:36px;flex:none;background:#e9ece1;border-radius:50%}
+#dialogContent p,#dialogContent ol{margin:15px 0;line-height:1.45;font-size:16px}
+#dialogContent ol{padding-left:1.5em}
+#dialogContent li+li{margin-top:9px}
+#dialogContent .small{color:var(--muted);font-size:14px}
+#dialogContent h3{font-size:17px;margin-top:20px}
+#dialogContent h3+p{margin-top:6px}
+#dialogContent .control{width:100%;margin-top:10px}
+#dialogContent .legend{margin:20px 0 15px;justify-content:space-between;gap:4px;font-size:14px}
+#dialogContent .legend .ic{width:20px}
+.row-link{border-bottom:1px solid var(--line);width:100%;border-radius:0;min-height:62px;gap:15px;justify-content:flex-start;text-align:left;font-size:16px;padding:9px 3px;line-height:1.2}
+.row-link>span:not(.dot-gold):not(.row-stat){min-width:0;flex:1;overflow-wrap:anywhere}
+.row-link small{display:block;font-weight:450;color:var(--muted);margin-top:4px;font-size:13.5px}
+.row-link .dot-gold{font-size:16px;flex:none;width:30px;height:30px}
+.row-link .row-stat{font:700 14px var(--mono);white-space:nowrap;color:var(--muted)}
+.row-link.current{background:#f6e9c7}
+.row-link .ic{width:18px}
+.row-link .ok{color:var(--teal)}
+.row-link .micro{color:var(--muted);min-width:22px}
+.recap-total{gap:17px;margin:18px 0 10px}
+.recap-total strong{font:700 42px/1 var(--serif);letter-spacing:-.06em;white-space:nowrap}
+.recap-total b{font-size:17px;line-height:1.25}
+.mini-map{width:60px;height:49px}
+.proof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;font-size:14px}
+.proof dt{color:var(--muted)}.proof dd{margin:0;overflow-wrap:anywhere}
+kbd{background:#eef1e9;border:1px solid #b0baae;border-radius:3px;padding:1px 4px;font:600 13px var(--mono)}
+@media(hover:hover){
+ .mast button:hover,#listMoves:hover{color:var(--red)}
+ .control:not(:disabled):not(.ink):hover,.pick:hover,.row-link:hover,.dialog-heading button:hover{background:#f8e6b8}
+ .ink:hover{background:#24515b}
+}
+@media(min-width:761px) and (min-height:531px){
+ .sheet{display:flex;flex-direction:column;min-height:min(calc(100svh - 1rem),1010px)}
+ main{flex:1 0 auto;margin-block:clamp(20px,2.95svh,38px)}
+ .mast{min-height:clamp(60px,7.5svh,78px)}
+ .map-head{min-height:clamp(54px,7.45svh,75px)}
+ .map-foot{min-height:50px}
+ .plot{min-height:clamp(386px,min(45vw,100svh - 344px),680px)}
+}
+@media(min-width:761px) and (max-width:1050px){
+ body{padding-inline:3vw}
+ main{column-gap:3.5vw;grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+ .map-head,.map-foot{padding-inline:15px;gap:12px}
+ .map-foot,.map-foot #listMoves{font-size:13px}
+ .legend{gap:12px}.legend span{gap:5px}.legend .ic{width:20px}
+ .controls,.finish-actions{gap:6px}.control{font-size:14px;height:44px;padding-inline:9px}
+ .score{gap:14px}.score-item+.score-item{padding-left:14px}.score-item span{font-size:12px}
+ #tracker{display:none}
+ .intro{font-size:17px}
+ .plot{min-height:clamp(400px,53vw,530px)}
+}
+@media(min-width:761px) and (max-height:790px){
+ .mast{min-height:55px}.mast .series svg{width:36px}
+ main{margin-block:17px}
+ .map-head{min-height:53px;padding-block:7px}.north{height:35px}
+ .map-foot{min-height:44px;padding-block:4px}
+ .plot{min-height:clamp(355px,calc(100svh - 271px),551px)}
+ .vista{margin-bottom:13px;max-height:15svh;width:auto;max-width:100%}
+ h1{font-size:min(20.5cqw,10svh)}
+ .intro{margin-top:16px;font-size:clamp(16px,4.98cqw,20px)}
+ .score{padding:13px 0}.console{margin-top:15px}.control{height:43px}
+ #message{margin-top:11px}footer{padding-top:10px}
+}
+@media(max-width:760px) and (min-height:531px),(max-width:550px){
+ body{padding-inline:clamp(10px,3.6vw,23px)}
+ .sheet{max-width:575px}
+ .mast{min-height:48px;border-bottom-width:1.5px}
+ .series{gap:7px;font-size:11.5px;letter-spacing:.05em}.series svg{width:32px}
+ .series i,.series #edition{display:none}
+ .mast nav{gap:14px}.mast nav button{font-size:13px;gap:4px}.mast nav .ic{width:16px;height:16px}
+ main{margin:14px auto 12px;grid-template-areas:'story' 'board' 'actions';grid-template-columns:1fr;grid-template-rows:auto;gap:14px}
+ .hero{display:grid;grid-template-columns:53fr 47fr;align-items:center;row-gap:11px;column-gap:10px}
+ h1{grid-area:1/1;font-size:10.32cqw;line-height:.98;letter-spacing:-.055em}
+ .vista{grid-area:1/2;width:100%;max-height:none;margin:0;align-self:end}
+ .intro{grid-area:2/1/3/-1;margin:0;max-width:none;font-size:clamp(15px,4.35cqw,18px);line-height:1.35;letter-spacing:-.018em;text-wrap:pretty}
+ .letter{font-size:.78em}
+ .board{border-radius:7px;box-shadow:0 3px 0 #1a39351a}
+ .map-head{gap:10px;padding:7px 11px;min-height:46px}
+ .map-head h2{font-size:clamp(18px,5vw,25px);letter-spacing:-.035em}
+ #mapNo{font-size:11.5px;letter-spacing:.025em}.pick{height:30px;padding:0 6px;gap:3px}.pick .ic{width:12px}
+ .north{height:31px;width:16px}
+ .plot{min-height:0;height:clamp(278px,min(98vw,100svh - 419px),515px);flex:none}
+ .map-foot{min-height:40px;padding:1px 10px;gap:6px;font-size:12px}
+ .legend{gap:clamp(8px,2.6vw,14px)}.legend .ic{width:18px;height:12px}.legend span{gap:4px}
+ #listMoves{font-size:12px;gap:4px;min-height:36px}#listMoves .ic{width:15px}
+ .console{margin-top:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:11px;row-gap:10px}
+ .playing{display:contents}
+ .score{border:none;padding:0;gap:10px}
+ .score-item{gap:4px;flex-direction:column}
+ .score-item+.score-item{padding-left:10px}
+ .score strong{font-size:28px}
+ .score-item span{font-size:10px;letter-spacing:.045em}
+ #tracker{display:none}
+ .controls{gap:6px;justify-self:end;width:100%;max-width:350px}
+ .control{height:47px;flex-direction:column;gap:2px;padding:0 7px;font-size:12px;line-height:1.15}
+ .control .ic{width:18px;height:18px}
+ #message{grid-column:1/-1;margin:0;font-size:14px;line-height:1.3;min-height:1.3em}
+ .console:has(.finished:not([hidden])){grid-template-columns:auto 1fr;gap:8px 17px}
+ .finished{display:contents}
+ .finished h3{margin:0;font-size:24px}.finished p{grid-column:1/-1;font-size:14px}
+ .finish-actions{grid-column:1/-1;gap:8px;margin:0}
+ .finish-actions .control{flex-direction:row;gap:6px;font-size:15px;height:42px}
+ footer{font-size:11px;align-items:start;gap:4px;flex-wrap:wrap;line-height:1.25;padding-top:10px}
+ .dialog-side{padding:18px 18px 20px}.dialog-heading h2{font-size:29px}
+ #dialogContent .legend{font-size:12px;gap:5px}#dialogContent .legend .ic{width:16px}
+ #dialogContent .control{flex-direction:row;font-size:15px}
+}
+@media(max-width:400px){
+ .mast nav button .ic{display:none}.mast nav{gap:14px}
+ .map-foot{font-size:11.5px}#listMoves .ic{display:none}
+}
+@media(max-width:365px){
+ .map-foot{padding-inline:7px}.map-foot .legend{gap:7px}.legend .ic{width:16px}.legend span{gap:3px}
+ .series{font-size:10.5px}.mast nav{gap:9px}.mast nav button{font-size:12px}
+ .controls{gap:4px}.control{padding:0 2px}
+ .map-head h2{font-size:17px}
+}
+@media(max-width:760px) and (max-height:752px) and (orientation:portrait){
+ main{gap:10px;margin:10px auto 13px}.hero{row-gap:7px}
+ .mast{min-height:44px}.intro{font-size:15px}h1{font-size:min(10cqw,38px)}
+ .vista{max-height:61px}.map-head{min-height:41px;padding-block:4px}
+ .map-foot{min-height:37px}.control{height:44px}
+ .plot{height:clamp(256px,min(101vw,100svh - 342px),410px)}
+}
+@media(min-width:551px) and (max-height:530px){
+ body{padding-inline:14px;padding-bottom:6px}
+ .sheet{max-width:1060px}.mast{min-height:37px;border-bottom:1px solid var(--ink)}
+ .mast .series{gap:9px;font-size:11px}.mast .series svg{width:28px}
+ .mast nav{gap:18px}.mast nav button{font-size:13px;min-height:34px}.mast nav .ic{width:16px}
+ main{margin:9px 0;grid-template-areas:'story board' 'actions board';grid-template-columns:32fr 68fr;grid-template-rows:auto 1fr;column-gap:22px}
+ .hero .vista{display:none}h1{font-size:min(20.5cqw,11.8svh)}
+ .intro{margin-top:10px;font-size:clamp(14px,2vw,16px);line-height:1.28}
+ .console{margin-top:10px}
+ .score{padding:9px 0;gap:10px}.score strong{font-size:25px}.score-item span{font-size:11px}.score-item+.score-item{padding-left:10px}
+ #tracker{display:none}.controls{gap:6px}.control{font-size:13px;padding-inline:5px;height:39px}
+ #message{font-size:13px;margin-top:9px}.finished h3{font-size:20px}.finished p{font-size:13px}.finish-actions{margin-top:8px;gap:5px}
+ .map-head{min-height:39px;padding:5px 11px;gap:12px}.pick{height:27px;padding:0 6px}.pick .ic{width:12px}#mapNo{font-size:11px}
+ .map-head h2{font-size:18px}.north{width:14px;height:27px}
+ .sheet{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:'mast board' 'story board' 'actions board' 'credit board';column-gap:20px;min-height:calc(100svh - 16px);padding-top:8px}
+ main{display:contents}.board{align-self:stretch}.mast{grid-area:mast;margin-bottom:10px}
+ .mast .series span,.mast .series i,.mast .series #edition{display:none}
+ .mast .series svg{width:26px}.mast nav{gap:14px}
+ .hero,.console{align-self:start}footer{grid-area:credit;display:block}
+ .plot{min-height:225px}
+ .map-foot{min-height:35px;padding:0 10px;font-size:12px}
+ .legend{gap:12px}.legend .ic{width:19px}.legend span{gap:4px}
+ #listMoves{font-size:12px;min-height:32px}
+ footer{padding-top:6px;font-size:10.5px;line-height:1.3}
+ footer span{display:block}
+}
+@media(min-width:551px) and (max-width:760px) and (max-height:530px){
+ .mast nav .ic{display:none}.mast nav{gap:10px}.controls .ic{display:none}.control{font-size:12px}
+ .finish-actions .control{white-space:normal}
+}
+@media(min-width:551px) and (max-height:375px){
+ .mast{min-height:30px}.mast nav button{min-height:29px}.intro{margin-top:7px;font-size:14px}
+ .score{padding-block:7px}#message{margin-top:6px}.console{margin-top:8px}h1{font-size: min(19cqw,10.6svh)}
+ .sheet{padding-top:4px}footer{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.map-heading{min-width:0}
+.map-heading span{display:block;margin-top:3px;font-size:14px;line-height:1.15;color:#3f5a56}
+.map-head{padding-block:8px}
+.scope-note{background:#f9ecc9;padding:15px 16px;border-left:3px solid var(--red);margin-bottom:18px}
+#dialogContent .scope-note h3{margin:0;font:700 21px/1.05 var(--serif);letter-spacing:-.03em}
+#dialogContent .scope-note p{font-size:15px;margin:8px 0 0}
+#dialogContent .scope-note .small{font-size:14px;line-height:1.37}
+@media(max-width:760px),(max-height:530px){
+ .map-head{padding-block:6px}
+ .map-heading span{font-size:12px;letter-spacing:-.015em}
+}
+@media(max-width:360px){
+ .map-heading span{font-size:11px}
+ .map-head{gap:8px;padding-inline:8px}
+}
+
+.keep{white-space:nowrap}
+@media(max-width:365px){
+ .map-foot .legend{font-size:11px;gap:6px}.map-foot .legend span{gap:3px}
+ .map-foot .legend .ic{width:15px}#listMoves{font-size:11px}
+ .pick{padding-inline:4px;gap:1px}#mapNo{font-size:10.5px;letter-spacing:0}
+ .map-head h2{font-size:16.5px}.map-heading span{font-size:11px}
+ .map-head{padding-block:5px;gap:7px}
+}
+@media(max-width:480px) and (max-height:655px){
+ .hero{grid-template-columns:minmax(0,1fr) 23%;gap:5px 3px}.vista{align-self:center}
+ h1{font-size:min(8cqw,30px);line-height:1.1;letter-spacing:-.058em}h1 br{display:none}
+ .intro{font-size:14px;line-height:1.3}
+ .plot{height:clamp(275px,min(92vw,100svh - 303px),350px)}
+ .mast{min-height:39px}main{margin-block:8px 9px;gap:8px}.map-foot{padding-block:0}
+ .map-head{padding-block:4px}.console{row-gap:7px}.score strong{font-size:25px}
+ #message{font-size:13px}.finished p{font-size:13px}
+}
+@media(min-width:551px) and (max-height:530px){
+ .sheet{padding-top:6px;min-height:calc(100svh - 8px)}
+ .mast{margin-bottom:7px;min-height:31px}
+ .mast nav button{min-height:30px}
+ .map-head{padding-block:4px}
+ .intro{text-wrap:pretty}
+ #message{min-height:1.3em}
+ .finished h3{font-size:19px}.finished p{font-size:12px}
+ .finish-actions .control{font-size:12px;padding-inline:4px;min-width:0}
+ .finish-actions .control .ic{display:none}
+ .map-foot{padding-inline:9px}.map-foot .legend{gap:8px}
+ #listMoves{font-size:12px}
+}
+@media(min-width:551px) and (max-width:680px) and (max-height:530px){
+ .sheet{column-gap:12px;grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
+ .mast .series{display:none}.mast nav{width:100%;justify-content:space-between}
+ .mast nav button{font-size:12px}.map-head{gap:8px}.map-heading span{font-size:11.5px}
+ .map-foot .legend{font-size:11px;gap:7px}.legend span{gap:4px}.legend .ic{width:16px}
+ .intro{font-size:13px}.score-item{gap:5px}.score-item span{font-size:10px}
+ .score strong{font-size:20px}#message{font-size:12px;line-height:1.25}
+ .control{font-size:12px;padding-inline:1px;height:34px}
+ .controls{gap:4px}.finish-actions .control{font-size:11px;gap:0}
+ footer{font-size:10px;line-height:1.2}
+}footer{flex-wrap:wrap}
+@media(max-width:760px){footer{font-size:11px;gap:4px}}
+@media(min-width:551px) and (max-height:530px){footer{font-size:10px;line-height:1.2}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+ <defs>
+  <symbol id="sign" viewBox="0 0 44 38">
+   <path d="M21 5v31m-6 0h14" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+   <path d="M4 8l30-5 7 5-5 7-30 5z" fill="#e25232" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+   <path d="M11 13l21-3m-4-2 4 2-3 3" stroke="#fff9e9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M4 24l7-5 27 5-2 11-27-5z" fill="currentColor"/>
+   <path d="M30 28l-17-3m3 3-3-3 4-2" stroke="#fff9e9" stroke-width="2" stroke-linecap="round" fill="none" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10.6 10.8h1.5v6m-1.5 0h3.1m-1.8-10h.2v.3h-.2z"/></symbol>
+  <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 0 1 5.9.5c0 2.7-3 2.6-3 4.5m0 2.9h.1"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h10a5.5 5.5 0 1 1 0 11h-4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 .9 6"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16c0-3-3.3-4-3.3-8a6.3 6.3 0 0 1 12.6 0c0 4-3.3 5-3.3 8H9zm.2 3h5.6m-4.2 3h2.8M12 16v-5m-2-2 2 2 2-2"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.15M3 12h.15M3 19h.15"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1c4-5 11 4 16 0v10c-5 4-12-5-16 0"/></symbol>
+  <symbol id="one" viewBox="0 0 32 16"><path d="M2 6h17V1l11 7-11 7v-5H2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="two" viewBox="0 0 32 16"><path d="m0 8 9-6v4.25h14V2l9 6-9 6V9.75H9V14Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="out" viewBox="0 0 32 16"><path d="M2 8h4m6 0h4m6 0h4" stroke-width="4" stroke-linecap="square"/></symbol>
+  <symbol id="trail" viewBox="0 0 32 16"><path d="M2 8h28" stroke-width="5"/></symbol>
+ </defs>
+</svg>
+<div class="sheet">
+  <header class="mast">
+    <div class="series">
+      <svg width="42" height="38" aria-hidden="true"><use href="#sign"/></svg>
+      <span>San Francisco</span><i></i><span id="edition">Three-map preview</span>
+    </div>
+    <nav aria-label="Game information">
+      <button data-act="help"><svg class="ic"><use href="#question"/></svg>How to play</button>
+      <button data-act="notes"><svg class="ic"><use href="#info"/></svg>Map notes</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="The puzzle">
+      <svg class="vista" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 158" aria-hidden="true">
+ <defs>
+  <clipPath id="hillside"><path d="M0 0H416V146Q130 137 0 104Z"/></clipPath>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+   <path d="M0 4 4 0M-1 1 1-1M3 5 5 3" stroke="#173239" stroke-width=".75"/>
+  </pattern>
+  <pattern id="siding" width="4" height="3" patternUnits="userSpaceOnUse">
+   <path d="M0 2h4" stroke="#173239" opacity=".4" stroke-width=".6"/>
+  </pattern>
+  <g id="window" fill="#fff9e9" stroke="#16313a" stroke-width=".8">
+   <path d="M0 0h7v15H0z"/><path fill="#16313a" d="M1 1h5v7H1zM4 8v6H1V8z"/>
+   <path stroke="#fff9e9" d="M.6 6.5H6m-2.7-5V7"/><path d="M-1 15h9"/>
+  </g>
+  <g id="bay" stroke="#16313a" stroke-width="1" stroke-linejoin="round">
+   <path fill="#fff9e9" d="M1 4 7 1h12l6 3-1 17-5 2H7l-5-2z"/>
+   <path fill="#16313a" d="M0 4 5 0h15l6 3v2L20 3H6L0 6ZM4 20h17v2H4z"/>
+   <use href="#window" x="9.5" y="4"/>
+   <path fill="#16313a" d="M3.6 7 7 6v12H4zM19 6l3.7 1-.5 11H19z"/>
+   <path stroke="#fff9e9" d="M3 11h4m12 0h4"/>
+   <path fill="#fff9e9" d="M1 19 7 20h12l6-1v2l-6 2H7l-6-2z"/>
+  </g>
+  <g id="house" stroke="#16313a" stroke-width="1.3" stroke-linejoin="round">
+   <path d="M34 17V7h6v14M33 7h8" fill="#f4ebd4"/>
+   <path fill="#16313a" d="M4 31 24 3l17 9 17 29v57l-12-3Z"/>
+   <path fill="url(#hatch)" d="M25 4l17 8 16 29-9-6Z"/>
+   <path fill="currentColor" d="M3 92V32L24 5l22 29v64Z"/>
+   <path fill="url(#siding)" d="M3 92V32L24 5l22 29v64Z"/>
+   <path fill="#fff8df" d="M0 33 24 1l25 32-3 2L24 8 3 35Z"/>
+   <path d="M24 0v17M14 23l10-12 10 12M8 29l16-18 16 18" fill="none"/>
+   <circle cx="24" cy="22" r="5.3" fill="#fff8df"/>
+   <path d="M19 22h10m-5-5v10m-4-8 8 6m-8 0 8-6"/>
+   <path fill="#fff9e9" d="M2 30h45v4H2zM2 56h44v3H2zM1 80l45 2v4L1 84z"/>
+   <path d="M6 35h38M6 53h38M4 83l41 2M6 86l37 2m-36 1 36 2m-37 1 37 2"/>
+   <use href="#bay" x="3" y="34"/><use href="#bay" x="3" y="58"/>
+   <use href="#window" x="33" y="37"/>
+   <path d="M31 55V37q6-8 11 0v18m-12 5h13l-1 25H30Z" fill="#173239"/>
+   <path fill="#feefd3" d="M32 65q5-7 8 0v15h-8z"/>
+   <path d="M33 69h6m-3-5v6m-3 3h6v4h-6z"/>
+   <path fill="#fff9e9" d="M29 80h14l5 17-23-1z"/>
+   <path d="M28 84h15m-16 3h17m-18 3h19m-20 3h21M24 94l6-14m13 0 5 16"/>
+   <path fill="#173239" d="M7 86h6v6H7zm9 1h6v6h-6z"/>
+   <path d="M45 34v61M4 36v54M1 95l49 4" stroke-width="2"/>
+  </g>
+ </defs>
+ <circle cx="307" cy="57" r="48" fill="#ef643c"/>
+ <g fill="#fbf8ee">
+  <path d="M211 49h139l-48 2h-76zm61 16 109-3-20 3zM279 28l84-2-8 2Z"/>
+  <path d="M67 36c7-7 15-6 18-2 3-11 25-14 30-2 6-4 14-1 15 2h17l-33 2Z" stroke="#16313a" stroke-width="1.2"/>
+ </g>
+ <g fill="none" stroke="#16313a" stroke-linecap="round">
+  <path d="M100 42h34m-37 0h-6m67 1h12M347 34h44m-18 4h8" stroke-width="1"/>
+  <path d="M186 18q6-1 8 5 2-6 9-7m9 15q5 0 7 4 1-5 6-6m-57-1q6 0 7 5 3-5 7-5" stroke-width="1.8"/>
+ </g>
+ <g clip-path="url(#hillside)" stroke="#16313a" stroke-linejoin="round">
+  <path d="M99 103Q173 62 231 87T335 71q18-11 34 5t42 25v40H99Z" fill="#a0b4a9" stroke-width="1.3"/>
+  <path d="M315 98q41-43 88-4l7 10Z" fill="url(#hatch)"/>
+  <path d="M357 75l1-19-1-5h9l-1 5 1 21Z" fill="#fcf3da" stroke-width="1.5"/>
+  <path d="M361 58v14m2-15v17m-5-20h7"/>
+  <path d="M154 105V73l6-3 4 3v15h6V66h13v13h6V61h11v28h4V72h11V58h6v22h4v-9h20v17h5V42l6-3 6 4v52h17V62h9v17h9v12h17V76h11v13h7V69h4v38Z" fill="#78998f" stroke-width="1.1"/>
+  <path d="M185 89h6v-9h7v16m-23-26v9m5-10v12m36-18h4m-4 4h4m-4 4h4m31-24h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10M281 66v9m3-9v9" stroke="#fbf8ee" fill="none"/>
+  <path d="m218 103 18-77 14 78Z" fill="#fff8de" stroke-width="1.6"/>
+  <path d="M236 26v78h14zm-2 13 2-16 1 16Z" fill="#173239"/>
+  <path d="M225 80h11m-10-5h10m-8-6h8m-7-6h7m-6-6h6m-4-8h4"/>
+  <path d="M135 123v-19h34V87h8v-7h9v9h20V79h7v13h12v6h14V86h23V73h11v23h11V85h8v9h10V78h11v18h9V84h18v9h7V82h12v8h10v-5h9v14h11v-9h9v21l13 3v28Z" fill="#16313a"/>
+  <path d="M160 88c61 8 126 30 224 13l26 9v34l-273-21Z" fill="#fbf8ee"/>
+  <path d="M160 88c61 8 126 30 224 13l26 9v34l-273-21Z" fill="url(#hatch)"/>
+ </g>
+ <use href="#house" transform="translate(130 47) scale(.81)" color="#f6cd8d"/>
+ <use href="#house" transform="translate(72 28) scale(.93)" color="#93b2a6"/>
+ <use href="#house" transform="translate(8 4) scale(1.06)" color="#f5ecd7"/>
+ <g stroke="#16313a" fill="none" stroke-linecap="round">
+  <path d="M3 105c76 12 193 37 405 41" stroke-width="4"/>
+  <path d="M12 113c70 9 230 39 390 39M25 118c59 8 134 19 205 26" stroke-width="1"/>
+  <path d="M189 126V61m-8 4 20-1m178 75V46m-9 6h20" stroke-width="3"/>
+  <path d="M1 36q104 45 189 29 99 30 190-13l31-12M1 41q119 41 188 29 117 30 222-22M379 63l-9-11m-181 22 9-10" stroke-width="1.2"/>
+  <path d="M387 52v-5m-14 5v-5m-190 18v-4m15 3v-4" stroke-width="2"/>
+ </g>
+ <g transform="translate(247 86) rotate(3)" stroke="#16313a" stroke-linejoin="round">
+  <path d="m41 1 14-17 6 1L46 1Z" fill="#16313a"/>
+  <path d="M6 42h80v6H6z" fill="#16313a" stroke-width="1.5"/>
+  <circle cx="14" cy="48" r="4" fill="#16313a"/><circle cx="74" cy="48" r="4" fill="#16313a"/>
+  <path d="M4 9h86v35H4z" fill="#ec5834" stroke-width="2.5"/>
+  <path d="M4 9h86v20H4z" fill="#ffefd1" stroke-width="1.5"/>
+  <path d="M0 9 6 3h15l4-4h48l6 5h9l6 5Z" fill="#16313a" stroke-width="2"/>
+  <path d="M24 4h50" stroke="#f8dfad" stroke-width="2"/>
+  <path fill="#16313a" d="M9 12h8v13H9zm12 0h8v13h-8zm13 0h8v13h-8zm12 0h8v13h-8zm13 0h8v13h-8zm13 0h11v13H72Z"/>
+  <path d="M29 9v34m5-34v34m36-34v34M4 32h86M4 41h86" stroke-width="1.5" fill="none"/>
+  <circle cx="15" cy="35" r="3" fill="#fff4c8"/>
+  <path d="M39 36h22" stroke="#fff4c8" stroke-width="2"/>
+  <path d="M-1 43h96" stroke-width="2.5"/>
+ </g>
+ 
+</svg>
+      <h1>The Long <br>Way <em>Back</em></h1>
+      <p class="intro">You took a one-way street from <b class="letter a">A</b> <span class="keep">to <b class="letter b">B</b>.</span> Follow the arrows back to <b class="letter a">A</b> in the fewest moves.</p>
+    </section>
+    <section class="board" aria-labelledby="area">
+      <header class="map-head">
+        <button class="pick" id="mapPicker" data-act="picker" aria-label="Choose a map"><span id="mapNo">Maps</span><svg class="ic"><use href="#chevron"/></svg></button>
+        <div class="map-heading"><h2 id="area"></h2><span>Only the streets shown count.</span></div>
+        <svg class="north" viewBox="0 0 23 44" role="img" aria-label="North is up">
+          <text x="11.5" y="11" fill="currentColor" font-size="12" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle">N</text>
+          <path fill="currentColor" d="m11.5 14 9.5 26-9.5-5-9.5 5Z"/><path fill="#fffdf4" d="m12 20 6 16-6-3Z"/>
+        </svg>
+      </header>
+      <div class="plot" id="plot">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Street puzzle map" aria-describedby="mapInstructions"></svg>
+      </div>
+      <p id="mapInstructions" class="sr">Gold numbers are options for your next move. Use a number, an arrow key or the move list. Each street segment counts once per move.</p>
+      <div class="map-foot">
+        <div class="legend" aria-label="Map symbols">
+          <span><svg class="ic"><use href="#one"/></svg>One-way</span>
+          <span><svg class="ic"><use href="#two"/></svg>Two-way</span>
+          <span><svg class="ic out"><use href="#out"/></svg>Out</span>
+          <span><svg class="ic trail"><use href="#trail"/></svg>Back</span>
+        </div>
+        <button id="listMoves" data-act="list"><svg class="ic"><use href="#list"/></svg><span>Move list</span></button>
+      </div>
+    </section>
+    <section class="console" aria-label="Your progress">
+      <div class="score">
+        <div class="score-item"><strong id="count">0</strong><span>Moves</span></div>
+        <div class="score-item"><strong id="par">–</strong><span>Target</span></div>
+        <div id="tracker" aria-hidden="true"></div>
+      </div>
+      <div class="playing" id="playing">
+        <div class="controls">
+          <button data-act="undo" id="undoButton" class="control" aria-keyshortcuts="Z Backspace"><svg class="ic"><use href="#undo"/></svg>Undo</button>
+          <button data-act="reset" id="resetButton" class="control" aria-keyshortcuts="R"><svg class="ic"><use href="#reset"/></svg>Reset</button>
+          <button data-act="hint" id="hintButton" class="control ink" aria-keyshortcuts="H"><svg class="ic"><use href="#bulb"/></svg>Hint</button>
+        </div>
+        <p id="message"></p>
+      </div>
+      <div class="finished" id="finished" hidden>
+        <h3 id="resultTitle"></h3>
+        <p id="resultBody"></p>
+        <div class="finish-actions">
+          <button class="control" data-act="retry"><svg class="ic"><use href="#reset"/></svg>Try again</button>
+          <button class="control ink" data-act="next" id="nextButton"><span id="nextLabel">Next map</span><svg class="ic"><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="sourceLine"></span><span>DataSF · <time datetime="2026-12-26">2026-12-26</time> · For play only. Never use for navigation.</span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogHeading">
+  <div class="dialog-side">
+    <div class="dialog-heading"><h2 id="dialogHeading"></h2><button type="button" data-act="close" aria-label="Close" autofocus><svg class="ic"><use href="#close"/></svg></button></div>
+    <div id="dialogContent"></div>
+  </div>
+</dialog>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript>This offline game needs JavaScript enabled.</noscript>
+<script type="application/json" id="mapNotes">{"count":12884,"omissions":{"north-beach":[{"cnn":"2901000","name":"Bellair Pl","minimum":3}]}}</script>
+<script type="application/json" id="puzzles">{"version":1,"asOf":"2026-12-26","source":"https://data.sf.gov/Geographic-Locations-and-Boundaries/Streets-Active-and-Retired/3psu-pn9h","cases":[{"id":"pacific-heights","area":"Pacific Heights","outbound":"e8","start":"n5","goal":"n4","par":3,"solution":["e7","e3","e16"],"nodes":[{"id":"n1","x":289.673,"y":0.0,"label":"California St \u0026 Steiner St","nodeId":"26633000"},{"id":"n2","x":144.859,"y":23.206,"label":"California St \u0026 Pierce St","nodeId":"26640000"},{"id":"n3","x":0.0,"y":46.455,"label":"California St \u0026 Scott St","nodeId":"26641000"},{"id":"n4","x":306.627,"y":106.084,"label":"Pine St \u0026 Steiner St","nodeId":"26631000"},{"id":"n5","x":161.929,"y":129.243,"label":"Pierce St \u0026 Pine St","nodeId":"26634000"},{"id":"n6","x":16.896,"y":152.285,"label":"Pine St \u0026 Scott St","nodeId":"26642000"},{"id":"n7","x":314.895,"y":157.818,"label":"Steiner St \u0026 Wilmot St","nodeId":"26630000"},{"id":"n8","x":323.135,"y":209.375,"label":"Bush St \u0026 Steiner St","nodeId":"26629000"},{"id":"n9","x":178.572,"y":232.629,"label":"Bush St \u0026 Pierce St","nodeId":"26632000"},{"id":"n10","x":33.432,"y":255.866,"label":"Bush St \u0026 Scott St","nodeId":"26627000"},{"id":"n11","x":339.708,"y":313.079,"label":"Steiner St \u0026 Sutter St","nodeId":"26628000"},{"id":"n12","x":195.247,"y":336.212,"label":"Pierce St \u0026 Sutter St","nodeId":"26626000"},{"id":"n13","x":49.952,"y":359.348,"label":"Scott St \u0026 Sutter St","nodeId":"26625000"}],"edges":[{"id":"e1","a":"n9","b":"n8","oneWay":true,"name":"Bush St","cnn":"3454000","via":[]},{"id":"e2","a":"n10","b":"n9","oneWay":true,"name":"Bush St","cnn":"3455000","via":[]},{"id":"e3","a":"n1","b":"n2","oneWay":false,"name":"California St","cnn":"3559000","via":[]},{"id":"e4","a":"n2","b":"n3","oneWay":false,"name":"California St","cnn":"3560000","via":[]},{"id":"e5","a":"n12","b":"n9","oneWay":false,"name":"Pierce St","cnn":"10431000","via":[]},{"id":"e6","a":"n9","b":"n5","oneWay":false,"name":"Pierce St","cnn":"10432000","via":[]},{"id":"e7","a":"n5","b":"n2","oneWay":false,"name":"Pierce St","cnn":"10433000","via":[]},{"id":"e8","a":"n4","b":"n5","oneWay":true,"name":"Pine St","cnn":"10487000","via":[]},{"id":"e9","a":"n5","b":"n6","oneWay":true,"name":"Pine St","cnn":"10488000","via":[]},{"id":"e10","a":"n13","b":"n10","oneWay":false,"name":"Scott St","cnn":"11700000","via":[]},{"id":"e11","a":"n10","b":"n6","oneWay":false,"name":"Scott St","cnn":"11701000","via":[]},{"id":"e12","a":"n6","b":"n3","oneWay":false,"name":"Scott St","cnn":"11702000","via":[]},{"id":"e13","a":"n11","b":"n8","oneWay":false,"name":"Steiner St","cnn":"12136000","via":[]},{"id":"e14","a":"n8","b":"n7","oneWay":false,"name":"Steiner St","cnn":"12137000","via":[]},{"id":"e15","a":"n7","b":"n4","oneWay":false,"name":"Steiner St","cnn":"12138000","via":[]},{"id":"e16","a":"n4","b":"n1","oneWay":false,"name":"Steiner St","cnn":"12139000","via":[]},{"id":"e17","a":"n11","b":"n12","oneWay":false,"name":"Sutter St","cnn":"12340000","via":[]},{"id":"e18","a":"n12","b":"n13","oneWay":false,"name":"Sutter St","cnn":"12341000","via":[]}]},{"id":"north-beach","area":"North Beach","outbound":"e7","start":"n5","goal":"n8","par":5,"solution":["e9","e10","e11","e3","e2"],"nodes":[{"id":"n1","x":141.175,"y":0.0,"label":"Francisco St \u0026 Grant Ave","nodeId":"25403000"},{"id":"n2","x":72.634,"y":10.574,"label":"Francisco St \u0026 Midway St","nodeId":"25408000"},{"id":"n3","x":51.415,"y":14.029,"label":"Bellair Pl \u0026 Francisco St","nodeId":"25409000"},{"id":"n4","x":0.0,"y":22.399,"label":"Francisco St \u0026 Stockton St","nodeId":"25405000"},{"id":"n5","x":149.471,"y":51.592,"label":"Grant Ave \u0026 Pfeiffer St","nodeId":"25389000"},{"id":"n6","x":59.842,"y":65.664,"label":"Bellair Pl \u0026 Pfeiffer St","nodeId":"25402000"},{"id":"n7","x":8.259,"y":74.002,"label":"Pfeiffer St \u0026 Stockton St","nodeId":"25406000"},{"id":"n8","x":157.825,"y":103.545,"label":"Chestnut St \u0026 Grant Ave","nodeId":"25400000"},{"id":"n9","x":70.404,"y":117.275,"label":"Bellair Pl \u0026 Chestnut St","nodeId":"25401000"},{"id":"n10","x":16.511,"y":125.685,"label":"Chestnut St \u0026 Stockton St","nodeId":"25399000"}],"edges":[{"id":"e1","a":"n6","b":"n3","oneWay":false,"name":"Bellair Pl","cnn":"2902000","via":[]},{"id":"e2","a":"n8","b":"n9","oneWay":false,"name":"Chestnut St","cnn":"3954000","via":[]},{"id":"e3","a":"n9","b":"n10","oneWay":false,"name":"Chestnut St","cnn":"3955000","via":[]},{"id":"e4","a":"n1","b":"n2","oneWay":false,"name":"Francisco St","cnn":"5756000","via":[]},{"id":"e5","a":"n2","b":"n3","oneWay":false,"name":"Francisco St","cnn":"5757000","via":[]},{"id":"e6","a":"n3","b":"n4","oneWay":false,"name":"Francisco St","cnn":"5758000","via":[]},{"id":"e7","a":"n8","b":"n5","oneWay":true,"name":"Grant Ave","cnn":"6415000","via":[]},{"id":"e8","a":"n5","b":"n1","oneWay":true,"name":"Grant Ave","cnn":"6416000","via":[]},{"id":"e9","a":"n5","b":"n6","oneWay":false,"name":"Pfeiffer St","cnn":"10388000","via":[]},{"id":"e10","a":"n6","b":"n7","oneWay":false,"name":"Pfeiffer St","cnn":"10389000","via":[]},{"id":"e11","a":"n10","b":"n7","oneWay":false,"name":"Stockton St","cnn":"12219000","via":[]},{"id":"e12","a":"n7","b":"n4","oneWay":false,"name":"Stockton St","cnn":"12220000","via":[]}]},{"id":"chinatown","area":"Chinatown","outbound":"e10","start":"n14","goal":"n18","par":8,"solution":["e11","e12","e3","e18","e17","e16","e1","e2"],"nodes":[{"id":"n1","x":118.747,"y":0.0,"label":"Kearny St \u0026 Washington St","nodeId":"24774000"},{"id":"n2","x":40.463,"y":11.483,"label":"Walter U Lum Pl \u0026 Washington St","nodeId":"24777000"},{"id":"n3","x":271.683,"y":28.898,"label":"Merchant St \u0026 Montgomery St","nodeId":"24757000"},{"id":"n4","x":125.937,"y":51.851,"label":"Kearny St \u0026 Merchant St","nodeId":"24773000"},{"id":"n5","x":278.917,"y":73.3,"label":"Clay St \u0026 Montgomery St","nodeId":"24756000"},{"id":"n6","x":132.909,"y":96.972,"label":"Clay St \u0026 Kearny St","nodeId":"24770000"},{"id":"n7","x":56.544,"y":108.935,"label":"Clay St \u0026 Walter U Lum Pl","nodeId":"24771000"},{"id":"n8","x":0.0,"y":117.992,"label":"Clay St \u0026 Grant Ave","nodeId":"30770000"},{"id":"n9","x":287.059,"y":123.274,"label":"Commercial St \u0026 Montgomery St","nodeId":"24755000"},{"id":"n10","x":140.477,"y":144.879,"label":"Commercial St \u0026 Kearny St","nodeId":"24750000"},{"id":"n11","x":7.445,"y":165.926,"label":"Commercial St \u0026 Grant Ave","nodeId":"24986000"},{"id":"n12","x":294.946,"y":171.686,"label":"Montgomery St \u0026 Sacramento St","nodeId":"24734000"},{"id":"n13","x":201.664,"y":186.509,"label":"Sacramento St \u0026 Spring St","nodeId":"24732000"},{"id":"n14","x":149.037,"y":195.525,"label":"Kearny St \u0026 Sacramento St","nodeId":"24733000"},{"id":"n15","x":15.463,"y":216.1,"label":"Grant Ave \u0026 Sacramento St","nodeId":"24749000"},{"id":"n16","x":311.738,"y":274.758,"label":"California St \u0026 Montgomery St","nodeId":"24729000"},{"id":"n17","x":218.238,"y":289.641,"label":"California St \u0026 Spring St","nodeId":"24731000"},{"id":"n18","x":166.217,"y":298.351,"label":"California St \u0026 Kearny St","nodeId":"24748000"}],"edges":[{"id":"e1","a":"n16","b":"n17","oneWay":false,"name":"California St","cnn":"3530000","via":[]},{"id":"e2","a":"n17","b":"n18","oneWay":false,"name":"California St","cnn":"3531000","via":[]},{"id":"e3","a":"n6","b":"n5","oneWay":true,"name":"Clay St","cnn":"4086000","via":[]},{"id":"e4","a":"n7","b":"n6","oneWay":true,"name":"Clay St","cnn":"4087000","via":[]},{"id":"e5","a":"n8","b":"n7","oneWay":true,"name":"Clay St","cnn":"4088000","via":[]},{"id":"e6","a":"n9","b":"n10","oneWay":true,"name":"Commercial St","cnn":"4314000","via":[]},{"id":"e7","a":"n10","b":"n11","oneWay":true,"name":"Commercial St","cnn":"4315000","via":[]},{"id":"e8","a":"n15","b":"n11","oneWay":true,"name":"Grant Ave","cnn":"6393000","via":[]},{"id":"e9","a":"n11","b":"n8","oneWay":true,"name":"Grant Ave","cnn":"6394000","via":[]},{"id":"e10","a":"n18","b":"n14","oneWay":true,"name":"Kearny St","cnn":"7755000","via":[]},{"id":"e11","a":"n14","b":"n10","oneWay":true,"name":"Kearny St","cnn":"7756000","via":[]},{"id":"e12","a":"n10","b":"n6","oneWay":true,"name":"Kearny St","cnn":"7757000","via":[]},{"id":"e13","a":"n6","b":"n4","oneWay":true,"name":"Kearny St","cnn":"7758000","via":[]},{"id":"e14","a":"n4","b":"n1","oneWay":true,"name":"Kearny St","cnn":"7759000","via":[]},{"id":"e15","a":"n4","b":"n3","oneWay":true,"name":"Merchant St","cnn":"8986000","via":[]},{"id":"e16","a":"n12","b":"n16","oneWay":true,"name":"Montgomery St","cnn":"9301000","via":[]},{"id":"e17","a":"n9","b":"n12","oneWay":true,"name":"Montgomery St","cnn":"9302000","via":[]},{"id":"e18","a":"n5","b":"n9","oneWay":true,"name":"Montgomery St","cnn":"9303000","via":[]},{"id":"e19","a":"n3","b":"n5","oneWay":true,"name":"Montgomery St","cnn":"9304000","via":[]},{"id":"e20","a":"n12","b":"n13","oneWay":true,"name":"Sacramento St","cnn":"11226000","via":[]},{"id":"e21","a":"n13","b":"n14","oneWay":true,"name":"Sacramento St","cnn":"11227000","via":[]},{"id":"e22","a":"n14","b":"n15","oneWay":true,"name":"Sacramento St","cnn":"11228000","via":[]},{"id":"e23","a":"n17","b":"n13","oneWay":true,"name":"Spring St","cnn":"12052000","via":[]},{"id":"e24","a":"n2","b":"n7","oneWay":true,"name":"Walter U Lum Pl","cnn":"13387000","via":[]},{"id":"e25","a":"n1","b":"n2","oneWay":true,"name":"Washington St","cnn":"13411000","via":[]}]}]}</script>
+<script>'use strict';
+// Pure graph and per-session state. A step holds the actual arc used, including reverse traversals.
+const LongWay = (() => {
+  function graph(puzzle) {
+    const nodes = new Map(puzzle.nodes.map(n => [n.id, n]));
+    const edges = new Map(puzzle.edges.map(e => [e.id, e]));
+    const exits = new Map(puzzle.nodes.map(n => [n.id, []]));
+    function arc(e, from, to) {
+      const a = nodes.get(from), b = nodes.get(to);
+      const angle = Math.atan2(b.x - a.x, a.y - b.y);
+      exits.get(from).push({ id: e.id, from, to, angle: angle < 0 ? angle + 2 * Math.PI : angle });
+    }
+    for (const e of puzzle.edges) {
+      arc(e, e.a, e.b);
+      if (!e.oneWay) arc(e, e.b, e.a);
+    }
+    for (const options of exits.values()) options.sort((a,b) => a.angle - b.angle);
+    return { puzzle, nodes, edges, exits };
+  }
+
+  function shortest(g, origin, goal = g.puzzle.goal) {
+    if (origin === goal) return [];
+    const queue = [origin], seen = new Map([[origin,null]]);
+    for (let i = 0; i < queue.length; i++) {
+      for (const arc of g.exits.get(queue[i])) {
+        if (seen.has(arc.to)) continue;
+        seen.set(arc.to, arc);
+        if (arc.to === goal) {
+          const path = [];
+          for (let a = arc; a; a = seen.get(a.from)) path.push(a);
+          return path.reverse();
+        }
+        queue.push(arc.to);
+      }
+    }
+    return null;
+  }
+
+  function compile(puzzle) {
+    const g = graph(puzzle);
+    const first = g.edges.get(puzzle.outbound);
+    const path = shortest(g,puzzle.start);
+    if (!first?.oneWay || first.a !== puzzle.goal || first.b !== puzzle.start ||
+        !path || path.length !== puzzle.par) throw new Error('Inconsistent map: ' + puzzle.id);
+    return g;
+  }
+
+  class Play {
+    constructor(puzzle) {
+      this.g = compile(puzzle);
+      this.route = [];
+      this.best = null;
+      this.hint = null;
+      this.hints = 0;
+    }
+    get puzzle() { return this.g.puzzle; }
+    get at() { return this.route.length ? this.route[this.route.length-1].to : this.puzzle.start; }
+    get done() { return this.at === this.puzzle.goal; }
+    get perfect() { return this.done && this.route.length === this.puzzle.par; }
+    get moves() {
+      if (this.done) return [];
+      const byDestination = new Map();
+      for (const arc of this.g.exits.get(this.at)) {
+        if (!byDestination.has(arc.to)) byDestination.set(arc.to, arc);
+      }
+      let i = 0;
+      return [...byDestination.values()].map(arc=>({
+        ...arc, key: arc.to===this.puzzle.goal ? 'A' : arc.to===this.puzzle.start ? 'B' : String(++i)
+      }));
+    }
+    move(to) {
+      const arc = this.moves.find(a => a.to === to);
+      if (!arc) return false;
+      this.route.push(arc);
+      this.hint = null;
+      if (this.done && (!this.best || this.best.length > this.route.length)) this.best = this.route.slice();
+      return true;
+    }
+    undo() {
+      this.hint = null;
+      return Boolean(this.route.pop());
+    }
+    reset() {
+      this.hint = null;
+      this.route = [];
+    }
+    suggest() {
+      if (this.done) return null;
+      const path = shortest(this.g,this.at);
+      if (!this.hint && path) this.hints++;
+      this.hint = path?.[0] ?? null;
+      return this.hint;
+    }
+  }
+
+  // Choose the closest exit within a directional key's quadrant. Numbers always work.
+  function byArrow(moves, key) {
+    const turns = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
+    const target = turns.indexOf(key) * Math.PI / 2;
+    let best = null, weight = Math.SQRT1_2 - 1e-9;
+    for (const move of moves) {
+      const similarity = Math.cos(move.angle - target);
+      if (similarity > weight) { weight = similarity; best = move; }
+    }
+    return best;
+  }
+  function nextIndex(games, index) {
+    for (let i = 1; i <= games.length; i++) {
+      const k = (index + i) % games.length;
+      if (!games[k].best) return k;
+    }
+    return -1;
+  }
+  return { Play, graph, shortest, byArrow, nextIndex };
+})();
+if (typeof module === 'object' && module.exports) module.exports = LongWay;
+'use strict';
+const StreetMap = (() => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const ink = '#142f38', red = '#ce4122', paper = '#fffdf4', blue = '#075a86', gold = '#ffd161';
+  const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+  const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  const num = x => Math.round(x*100)/100;
+  const cmd = a => 'M'+a.map(p=>num(p.x)+' '+num(p.y)).join('L');
+  const textMeasure = document.createElement('canvas').getContext('2d');
+  function add(parent, tag, attrs, text) {
+    const el = document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs || {})) el.setAttribute(k,String(v));
+    if (text !== undefined) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+  const layer = (parent,attrs={}) => add(parent,'g',attrs);
+  const line = (parent,d,stroke,width,extras={}) => add(parent,'path',{d,stroke,'stroke-width':width,fill:'none',...extras});
+  const dot = (parent,r,fill,extras={}) => add(parent,'circle',{r,fill,...extras});
+  const translation = p => 'translate('+num(p.x)+' '+num(p.y)+')';
+  const measure = (a,b) => Math.atan2(b.y-a.y,b.x-a.x);
+  function project(g,width,height,pad) {
+    const all = [...g.nodes.values()];
+    for (const e of g.edges.values()) for (const [x,y] of e.via||[]) all.push({x,y});
+    const xs=all.map(p=>p.x), ys=all.map(p=>p.y);
+    const left=Math.min(...xs), top=Math.min(...ys), w=Math.max(...xs)-left, h=Math.max(...ys)-top;
+    const s=Math.min((width-2*pad)/(w||1),(height-2*pad)/(h||1));
+    const xy=(x,y)=>({x:width/2+(x-left-w/2)*s,y:height/2+(y-top-h/2)*s});
+    const pts=new Map([...g.nodes.values()].map(n=>[n.id,xy(n.x,n.y)]));
+    const streets=[...g.edges.values()].map(edge=>{
+      const a=pts.get(edge.a), b=pts.get(edge.b);
+      const ps=[a,...(edge.via||[]).map(p=>xy(p[0],p[1])),b];
+      const len=ps.slice(1).reduce((d,p,i)=>d+dist(ps[i],p),0);
+      return {edge,ps,a,b,len,d:cmd(ps)};
+    });
+    return {width,height,pts,streets,xy};
+  }
+
+  // Traverse the bounded faces of the embedded graph. Decorative fills use no extra streets.
+  function blocks(streets) {
+    const around=new Map(), all=[];
+    function half(ps) {
+      const u=ps[0], v=ps.at(-1);
+      if(!around.has(u)) around.set(u,[]);
+      const h={ps,u,v,bearing:measure(u,ps[1])};
+      around.get(u).push(h); all.push(h);
+      return h;
+    }
+    for (const s of streets) {
+      const a=half(s.ps), b=half(s.ps.slice().reverse());
+      a.rev=b; b.rev=a;
+    }
+    for (const row of around.values()) row.sort((a,b)=>a.bearing-b.bearing);
+    const faces=[];
+    for (const seed of all) {
+      let h=seed;
+      const ps=[];
+      while(!h.seen) {
+        h.seen=true; ps.push(...h.ps.slice(0,-1));
+        const next=around.get(h.v);
+        h=next[(next.indexOf(h.rev)+next.length-1)%next.length];
+      }
+      const twiceArea=ps.reduce((sum,p,i)=>sum+p.x*ps[(i+1)%ps.length].y-p.y*ps[(i+1)%ps.length].x,0);
+      if(twiceArea>12) faces.push(cmd(ps)+'Z');
+    }
+    return faces;
+  }
+
+  function pointOn(street,length) {
+    const ps=street.ps;
+    for (let i=1;i<ps.length;i++) {
+      const a=ps[i-1],b=ps[i], span=dist(a,b);
+      if (span && (length<=span || i===ps.length-1))
+        return {x:a.x+(b.x-a.x)*length/span,y:a.y+(b.y-a.y)*length/span,angle:measure(a,b)};
+      length-=span;
+    }
+    return {...street.b,angle:measure(street.a,street.b)};
+  }
+
+  // Rotated rectangles are tested on both pairs of axes, including every bend in a road.
+  function box(x,y,w,h,a) {
+    const u=[Math.cos(a),Math.sin(a)];
+    return {x,y,w:w/2,h:h/2,u,v:[-u[1],u[0]]};
+  }
+  const dot2=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const proj=(r,axis)=>Math.abs(dot2(r.u,axis))*r.w+Math.abs(dot2(r.v,axis))*r.h;
+  function overlaps(r,t) {
+    const d=[r.x-t.x,r.y-t.y];
+    return [r.u,r.v,t.u,t.v].every(a=>Math.abs(dot2(d,a))<proj(r,a)+proj(t,a));
+  }
+  function nearPoint(r,p,space) {
+    const d=[p.x-r.x,p.y-r.y];
+    return Math.hypot(Math.max(0,Math.abs(dot2(d,r.u))-r.w),Math.max(0,Math.abs(dot2(d,r.v))-r.h))<space;
+  }
+  function labels(group,geo,puzzle,road,radius) {
+    const {pts,streets,width:w,height:h,xy}=geo;
+    const blocked=[],placed=[],taken=new Set(), names=new Map();
+    const markers=[...pts.values()].map(p=>box(p.x,p.y,2*radius+6,2*radius+6,0));
+    for(const s of streets) {
+      if(!names.has(s.edge.name)) names.set(s.edge.name,[]);
+      names.get(s.edge.name).push(s);
+      for(let i=1;i<s.ps.length;i++) {
+        const a=s.ps[i-1],b=s.ps[i];
+        blocked.push(box((a.x+b.x)/2,(a.y+b.y)/2,dist(a,b)+1,road+2,measure(a,b)));
+      }
+    }
+    const fs=clamp(Math.min(w,h)*.026,10.5,15.5);
+    const fit=(text,x,y,angle,size)=>{
+      if (angle>Math.PI/2) angle-=Math.PI;
+      if (angle<=-Math.PI/2) angle+=Math.PI;
+      textMeasure.font='bold '+size+'px Arial';
+      const r=box(x,y,textMeasure.measureText(text).width+7,size*1.23+3,angle);
+      const dx=proj(r,[1,0]),dy=proj(r,[0,1]);
+      if(x-dx<4 || x+dx>w-4 || y-dy<4 || y+dy>h-4)return false;
+      if([...pts.values()].some(p=>nearPoint(r,p,radius+5)))return false;
+      if(markers.some(t=>overlaps(r,t)) || blocked.some(t=>overlaps(r,t)) || placed.some(t=>overlaps(r,t)))return false;
+      add(group,'text',{class:'street-name',transform:translation(r)+' rotate('+num(angle*180/Math.PI)+')',
+        'text-anchor':'middle','font-size':num(size),y:num(.35*size)},text);
+      placed.push(r);
+      return true;
+    };
+    const reduce=name=>name.replace(/ (Street|Avenue|St|Ave|Blvd|Pl|Ln|Ct|Dr|Rd|Way)$/i,'');
+    for(const hint of puzzle.labelHints||[]) {
+      const pos=xy(hint.x,hint.y);
+      if(fit(hint.text,pos.x,pos.y,hint.angle*Math.PI/180,fs)) taken.add(reduce(hint.text));
+    }
+    const rank=([,ss])=>ss.reduce((sum,s)=>sum+s.len+(s.edge.id===puzzle.outbound?1e5:0),0);
+    const ordered=[...names.entries()].sort((a,b)=>rank(b)-rank(a));
+    for(const [name,sections] of ordered) {
+      if(taken.has(reduce(name))) continue;
+      sections.sort((a,b)=>b.len-a.len);
+      search: for(const [text,size] of [[name,fs],[reduce(name),fs],[reduce(name),Math.max(9.5,fs*.86)]]) {
+        for(const f of [.5,.4,.6,.27,.73]) for(const s of sections) {
+          const p=pointOn(s,s.len*f);
+          const a=measure(s.a,s.b);
+          for(const sign of [-1,1]) {
+            const offset=sign*(road/2+size*.62+5);
+            if(fit(text,p.x-Math.sin(a)*offset,p.y+Math.cos(a)*offset,a,size)) {
+              taken.add(reduce(name));break search;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function drawArrow(parent,street,fromR,toR,road,kind) {
+    const room=street.len-fromR-toR-1.6;
+    const p=pointOn(street,(street.len+fromR-toR)/2);
+    const one=street.edge.oneWay;
+    const size=clamp(Math.min(room,road*(one?1.5:1.68)),5,52);
+    const thick=Math.min(road*.71,size*(one ? .74 : .60));
+    const path=one?'M-16 -2.7H1V-8L16 0 1 8V2.7H-16Z':'M-16 0-5-7.5V-2.35H5V-7.5L16 0 5 7.5V2.35H-5V7.5Z';
+    add(parent,'path',{class:'direction '+(one?'one-way':'two-way'),d:path,'data-edge':street.edge.id,
+      transform:translation(p)+' rotate('+num(p.angle*180/Math.PI)+') scale('+num(size/32)+' '+num(thick/16)+')',
+      fill:kind==='out'?red:kind==='back'?blue:ink,stroke:paper,'stroke-linejoin':'round','stroke-width':kind?3.5:1,
+      'paint-order':'stroke','vector-effect':'non-scaling-stroke'});
+  }
+
+  function draw(svg,play,{animate=false}={}) {
+    const {g,puzzle,at,moves,done}=play;
+    const {width:w,height:h}=svg.getBoundingClientRect();
+    if(w<60 || h<60)return;
+    const side=Math.min(w,h), pad=clamp(side*.078,24,48);
+    const geo=project(g,w,h,pad);
+    const {streets,pts}=geo;
+    let nearest=Infinity;
+    for(const a of pts.values())for(const b of pts.values())if(a!==b)nearest=Math.min(nearest,dist(a,b));
+    const r=clamp(Math.min(side*.044,nearest*.288),7.8,23);
+    const road=clamp(side*.049,14,29);
+    const base=clamp(road*.235,3.8,6.3);
+    // Measure the square finish in the actual road direction, especially on diagonal grids.
+    function clearance(id, angle){
+      if(id===goal) return .97*r/Math.max(Math.abs(Math.cos(angle)),Math.abs(Math.sin(angle)))+(numbers.has(id)?3.5:2.5);
+      if(id===play.hint?.to)return r+4.8;
+      return radius(id)+(id===at||id===start||numbers.has(id)?2.5:1.2);
+    }
+    const savedFocus=svg.contains(document.activeElement) ? document.activeElement?.dataset.go : null;
+    const visited=new Set(play.route.map(s=>s.id)),numbers=new Map(moves.map(s=>[s.to,s.key]));
+    const targets=new Map(moves.map(s=>[s.id,s.to]));
+    const goal=puzzle.goal, start=puzzle.start;
+    const radius=id=>id===at || id===goal || numbers.has(id) ? r : id===start ? r*.80 : base;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const frag=document.createDocumentFragment();
+    const defs=add(frag,'defs');
+    const pat=add(defs,'pattern',{id:'engrave',width:6,height:6,patternUnits:'userSpaceOnUse'});
+    line(pat,'M-1 1L1-1M0 6L6 0M5 7L7 5','#536f62',.68,{opacity:.22});
+    const grid=add(defs,'pattern',{id:'grain',width:7,height:7,patternUnits:'userSpaceOnUse'});
+    add(grid,'circle',{cx:1,cy:1,r:.73,fill:'#728f7b',opacity:.25});
+    const ground=layer(frag,{'aria-hidden':'true'});
+    add(ground,'rect',{width:w,height:h,fill:'#e6ebdf'});
+    add(ground,'rect',{width:w,height:h,fill:'url(#grain)'});
+    const palette=['#d2e0d0','#dae5d7','#cdded5','#dce6cd'];
+    blocks(streets).forEach((d,i)=>{
+      add(ground,'path',{d,fill:palette[i%palette.length]});
+      add(ground,'path',{d,fill:'url(#engrave)'});
+    });
+    const roads=layer(ground,{'stroke-linejoin':'round','stroke-linecap':'round'});
+    const all=streets.map(s=>s.d).join('');
+    line(roads,all,'#728b84',road+2.5);
+    line(roads,all,paper,road);
+    const kinds=new Map();
+    for(const s of streets) {
+      const e=s.edge, out=e.id===puzzle.outbound, used=visited.has(e.id);
+      if(out) {
+        line(roads,s.d,'#ffe1c6',road);
+        line(roads,s.d,red,road*.24,{'stroke-dasharray':num(road*.43)+' '+num(road*.44)});
+        kinds.set(e.id,'out');
+      } else if(used) {
+        line(roads,s.d,blue,road*.37,{class:'route-path'});
+        kinds.set(e.id,'back');
+      }
+      if(play.hint?.id===e.id)line(roads,s.d,'#ffc133',road*.78,{opacity:.88});
+    }
+    labels(ground,geo,puzzle,road,r);
+    const arrows=layer(ground);
+    for(const s of streets) {
+      const a=s.edge.a,b=s.edge.b;
+      drawArrow(arrows,s,clearance(a,measure(s.a,s.ps[1])),clearance(b,measure(s.ps.at(-2),s.b)),road,kinds.get(s.edge.id));
+    }
+    const hits=layer(frag,{'aria-hidden':'true','stroke-linecap':'butt'});
+    for(const s of streets)if(targets.has(s.edge.id)){
+      line(hits,s.d,'transparent',Math.max(road+4,23),{class:'road-hit','data-go':targets.get(s.edge.id),'pointer-events':'stroke'});
+    }
+    const nodes=layer(frag);
+    function marker(n) {
+      const id=n.id, numKey=numbers.get(id), dest=id===goal, origin=id===start, here=at===id;
+      const pos=pts.get(id), size=radius(id), isHint=play.hint?.to===id;
+      const letter=dest?'A':origin?'B':numKey;
+      const label=(numKey?'Key '+numKey+', move to ':'')+(dest?'A, finish, ':origin?'B, start, ':'')+n.label+(here?', you are here':'');
+      const group=layer(nodes,{transform:translation(pos),'data-node':id,'aria-label':label,
+        ...(numKey?{class:'stop',role:'button',tabindex:0,'data-go':id,'aria-keyshortcuts':numKey}:{role:'img'})});
+      add(group,'title',{},label);
+      if(numKey) {
+        dot(group,Math.max(22,size+7),'transparent',{'pointer-events':'all',class:'hit-circle'});
+        dot(group,size+5,'none',{class:'focus-ring',stroke:ink,'stroke-width':2});
+        if(isHint)dot(group,size+4.6,'none',{class:'hint-ring',stroke:'#a33c17','stroke-width':2,'stroke-dasharray':'4 3'});
+      }
+      const face=layer(group,{class:'face'+(animate&&here?' arrived':'')});
+      if(dest) {
+        const s=size*.97, active=Boolean(numKey);
+        add(face,'rect',{x:-s,y:-s,width:2*s,height:2*s,rx:.3*s,fill:red,stroke:active?gold:paper,
+          'stroke-width':active?8:5,'stroke-linejoin':'round'});
+        add(face,'rect',{x:-s,y:-s,width:2*s,height:2*s,rx:.3*s,fill:red,stroke:ink,'stroke-width':active?2:1.3});
+      } else if(here||numKey||origin) {
+        dot(face,size+2.4,paper);
+        dot(face,size,here?blue:numKey?gold:ink,{class:'disc',stroke:ink,'stroke-width':Math.max(1.7,size*.115)});
+        if(here&&!origin)dot(face,size*.4,paper);
+      } else {
+        dot(face,size,ink,{stroke:paper,'stroke-width':1.35});
+      }
+      if(letter && (!here || origin || dest)) {
+        const font=Math.max(10,size*1.13);
+        add(face,'text',{class:'marker-letter','font-size':num(font),y:num(font*.352),
+          'text-anchor':'middle',fill:dest||(!numKey&&origin)?paper:ink},letter);
+      }
+    }
+    for(const n of g.nodes.values())if(!numbers.has(n.id))marker(n);
+    for(const move of moves)marker(g.nodes.get(move.to));
+    svg.replaceChildren(frag);
+    if(savedFocus && !done) {
+      const focus=[...svg.querySelectorAll('.stop')];
+      (focus.find(el=>el.dataset.go===savedFocus)||focus[0])?.focus({preventScroll:true});
+    }
+  }
+
+  function mini(play) {
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 60 49');
+    svg.setAttribute('class','mini-map');
+    svg.setAttribute('aria-hidden','true');
+    const geo=project(play.g,60,49,5);
+    const used=new Set((play.best||[]).map(arc=>arc.id));
+    const map=layer(svg,{'stroke-linejoin':'round','stroke-linecap':'round'});
+    line(map,geo.streets.map(s=>s.d).join(''),'#9aafa7',1.3);
+    for(const s of geo.streets) {
+      if(used.has(s.edge.id))line(map,s.d,blue,2.8);
+      if(s.edge.id===play.puzzle.outbound)line(map,s.d,red,2,{'stroke-dasharray':'2.5 3'});
+    }
+    for(const [id,col] of [[play.puzzle.start,blue],[play.puzzle.goal,red]]) {
+      const p=geo.pts.get(id);
+      add(map,'circle',{cx:p.x,cy:p.y,r:3,fill:col});
+    }
+    return svg;
+  }
+  return {draw,mini};
+})();
+'use strict';
+(() => {
+  const $=s=>document.querySelector(s);
+  const data=JSON.parse($('#puzzles').textContent);
+  const meta=JSON.parse($('#mapNotes').textContent);
+  const mode=document.documentElement.dataset.mode;
+  const practice=mode==='practice', svg=$('#map'), dialog=$('#dialog'), content=$('#dialogContent');
+  const two=i=>String(i).padStart(2,'0');
+  const days=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const date=days.format(new Date(data.asOf+'T00:00:00Z'));
+  let games=data.cases.map(p=>new LongWay.Play(p)), index=0;
+  let lastSize='', focusMove=false;
+  const game=()=>games[index];
+  function el(tag, text, cls) {
+    const node=document.createElement(tag);
+    if (cls) node.className=cls;
+    if(text!==undefined)node.textContent=text;
+    return node;
+  }
+  function icon(id) {
+    const s=document.createElementNS(svg.namespaceURI,'svg');
+    s.setAttribute('class','ic'); s.setAttribute('aria-hidden','true');
+    const use=document.createElementNS(svg.namespaceURI,'use');
+    use.setAttribute('href','#'+id);s.append(use);
+    return s;
+  }
+  function button(action,text,cls) {
+    const node=el('button',text,cls);
+    node.type='button';
+    node.dataset.act=action;
+    return node;
+  }
+  function phrase(n) {return n+(n===1?' move':' moves');}
+  function announce(text) {$('#live').textContent=text;}
+  function mark(g,id) {
+    if(id===g.puzzle.goal)return 'A';
+    if(id===g.puzzle.start)return 'B';
+    return g.moves.find(m=>m.to===id)?.key;
+  }
+  function blurb(g,id) {
+    const name=g.g.nodes.get(id).label;
+    return (id===g.puzzle.goal?'A · ':id===g.puzzle.start?'B · ':'')+name;
+  }
+  function draw(animate=false) {
+    StreetMap.draw(svg,game(),{animate});
+    lastSize=svg.clientWidth+'x'+svg.clientHeight;
+  }
+  function describe() {
+    const g=game(), msg=$('#message');
+    msg.classList.toggle('suggest',Boolean(g.hint));
+    msg.replaceChildren();
+    if(g.done)return;
+    if(g.hint) {
+      const edge=g.g.edges.get(g.hint.id);
+      msg.append(el('b','Hint  '),el('span',mark(g,g.hint.to),'dot-gold'),'  '+edge.name+' · '+g.g.nodes.get(g.hint.to).label+'.');
+    } else if(!g.moves.length || !LongWay.shortest(g.g,g.at)) {
+      msg.textContent='No way back from here. Undo a move or reset this map.';
+    } else if(g.moves.some(a=>a.to===g.puzzle.goal)){
+      msg.append(el('b','A is in reach.'),' Select it to finish this route.');
+    } else if(!g.route.length) {
+      msg.append('Pick a ',el('b','gold number'),' to move one segment.');
+    } else {
+      msg.append(el('b','You’re at '),g.g.nodes.get(g.at).label+'.');
+    }
+  }
+  function render(animate=false) {
+    const g=game(),p=g.puzzle, count=g.route.length;
+    $('#mapNo').textContent='Preview '+(index+1)+'/'+games.length;
+    $('#mapPicker').setAttribute('aria-label','Preview. Choose map, '+(index+1)+' of '+games.length);
+    $('#area').textContent=p.area;
+    $('#count').textContent=count;
+    $('#par').textContent=p.par;
+    $('#playing').hidden=g.done;
+    $('#finished').hidden=!g.done;
+    $('#finished').classList.toggle('perfect',g.perfect);
+    $('#undoButton').disabled=count===0;
+    $('#resetButton').disabled=count===0&&!g.hint;
+    $('#hintButton').disabled=!g.done&&!LongWay.shortest(g.g,g.at);
+    $('#listMoves span').textContent=g.done?'Your path':'Move list';
+    $('#tracker').replaceChildren();
+    for(let i=0;i<p.par;i++)$('#tracker').append(el('i',undefined,i<count?'done':''));
+    if(count>p.par)$('#tracker').append(el('small','+'+(count-p.par)));
+    if(g.done){
+      $('#resultTitle').textContent=g.perfect?'Shortest route!':'Back at A';
+      $('#resultBody').textContent=g.perfect ?
+        'One move out, '+phrase(count)+' back. That’s the minimum.' :
+        'You used '+phrase(count-p.par)+' more than the shortest return.';
+      $('#nextLabel').textContent=LongWay.nextIndex(games,index)<0?'See results':'Next map';
+    }
+    describe();draw(animate);
+    const summary=g.done ? $('#resultTitle').textContent+' '+$('#resultBody').textContent :
+      phrase(count)+'. Target '+p.par+'. '+$('#message').textContent;
+    announce(p.area+'. '+summary);
+  }
+  function select(i,reset=false) {
+    if(!games[i])return;
+    index=i;
+    if(reset)game().reset();
+    closeDialog();
+    render();
+    if(focusMove)focusBoard();
+  }
+  function focusBoard(){
+    const next=game().done?$('#nextButton'):svg.querySelector('.stop');
+    next?.focus({preventScroll:true});
+  }
+  function move(to){
+    if(!game().move(to))return;
+    closeDialog();
+    render(true);
+    if(game().done) {
+      if(focusMove)$('#nextButton').focus({preventScroll:true});
+      const rect=$('#finished .finish-actions').getBoundingClientRect();
+      if(rect.bottom>innerHeight)$('#finished .finish-actions').scrollIntoView({block:'nearest'});
+    } else if(focusMove)focusBoard();
+  }
+  function undo(){
+    if(!game().undo())return;
+    render();
+    if(focusMove)focusBoard();
+  }
+  function reset(){
+    game().reset();render();
+    if(focusMove)focusBoard();
+  }
+  function hint(){
+    game().suggest();render();
+    if(focusMove&&game().hint) {
+      const hot=[...svg.querySelectorAll('.stop')].find(e=>e.dataset.go===game().hint.to);
+      hot?.focus({preventScroll:true});
+    }
+  }
+  function closeDialog(){
+    if(dialog.open)dialog.close();
+  }
+  function show(kind,title,...nodes) {
+    dialog.dataset.panel=kind;
+    $('#dialogHeading').textContent=title;
+    content.replaceChildren(...nodes);
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+    $('#dialog button[data-act=close]').focus({preventScroll:true});
+  }
+  function help(){
+    const steps=el('ol');
+    for (const text of [
+      'The orange dashes show your one-way hop from A to B. Start counting at B. You can’t reverse the arrow.',
+      'Gold numbers label your choices for the next move. They change at each stop. The Moves counter tracks your total.',
+      'From the blue marker, choose a gold circle or use the move list. Travel one way on a single arrow or either way on a double arrow.',
+      'Only the streets shown count. Each line between two dots is one move. Revisit any dot the arrows allow. Blue lines show your return.',
+      'Reach A to finish. Match the target for the shortest return. Any route with that count wins.'
+    ])steps.append(el('li',text));
+    const keys=el('p',undefined,'small');
+    keys.append('Use number or arrow keys, or ',el('kbd','A'),' and ',el('kbd','B'),' for highlighted letters. ',
+      el('kbd','Z'),' undoes, ',el('kbd','R'),' resets, ',el('kbd','H'),' hints from your current spot.');
+    show('help','How to play',steps,$('.legend').cloneNode(true),keys,button('close','Got it','control ink'));
+  }
+  function link(url,label) {
+    const a=el('a',label);
+    a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.referrerPolicy='no-referrer';
+    return a;
+  }
+  function recordLink(cnn,title) {
+    return link('https://data.sf.gov/resource/3psu-pn9h.json?cnn='+encodeURIComponent(cnn),title);
+  }
+  function scopeNote(p){
+    const omissions=meta.omissions[p.id];
+    if(!Array.isArray(omissions)||!omissions.length)return [];
+    const note=el('aside',undefined,'scope-note');
+    note.append(el('h3','What’s outside this map?'));
+    if(omissions.length===1) {
+      const item=omissions[0];
+      const text=el('p','This puzzle leaves out one ');
+      text.append(recordLink(item.cnn,item.name+' segment (CNN '+item.cnn+')'),
+        '. The part of Bellair Pl drawn here still counts. Counting that one extra link would reduce the minimum from '+p.par+' moves to '+item.minimum+'.');
+      note.append(text);
+    } else {
+      note.append(el('p','Two segments are outside this puzzle. Adding either one on its own would change the '+p.par+'-move minimum.'));
+      for(const item of omissions){
+        const row=el('p');
+        row.append(recordLink(item.cnn,item.name+' (CNN '+item.cnn+')'),' would bring it down to '+phrase(item.minimum)+'.');
+        note.append(row);
+      }
+    }
+    note.append(el('p','DataSF lists '+(omissions.length===1?'the omitted segment':'both omitted segments')+' as active, class 0, with accepted = false. These fields describe city records. They do not establish access today.','small'));
+    return [note];
+  }
+  function notes(){
+    const g=game(),p=g.puzzle, out=g.g.edges.get(p.outbound);
+    const source=el('p',undefined,'small');
+    if(practice){
+      source.textContent='This build uses fictional practice grids. It contains no real street records.';
+    }else{
+      source.append('City and County of San Francisco, ',link(data.source,'DataSF · Streets – Active and Retired'),
+        '. Snapshot '+date+'. Released under the ',link('https://opendatacommons.org/licenses/pddl/1-0/','Open Data Commons PDDL 1.0'),'.');
+    }
+    const details=el('dl',undefined,'proof');
+    for(const [name,value] of [
+      ['Outbound',out.name],['From A',g.g.nodes.get(p.goal).label],['To B',g.g.nodes.get(p.start).label],
+      ['Segment ID',practice?out.cnn:recordLink(out.cnn,out.cnn)],['Nodes',g.g.nodes.get(p.goal).nodeId+' → '+g.g.nodes.get(p.start).nodeId],
+      ['Local map',p.nodes.length+' intersections, '+p.edges.length+' segments']
+    ]){
+      const dd=el('dd'); dd.append(value);
+      details.append(el('dt',name),dd);
+    }
+    const scope=el('p','The selection includes active, city-maintained arterial, collector and residential street segments. Freeways, ramps and some nonstandard segments are excluded.','small');
+    const check=mode==='city'?
+      'Breadth-first search gives the same minimum on this map and across all '+meta.count.toLocaleString('en-US')+' segments in the filtered city graph.' :
+      'The target is the fewest moves on this local graph, checked by breadth-first search.';
+    const get=el('a','Download this map and a solution (JSON)');
+    get.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({...data,cases:[p]},null,2));
+    get.download='long-way-back-'+two(index+1)+'.json';
+    const file=el('p',undefined,'small');file.append(get);
+    show('notes','Map notes',
+      el('p','Only the streets shown count. One move is a street segment between two dots, even if it covers less than a full block.'),
+      ...scopeNote(p),
+      el('h3',p.area),details,el('p',check,'small'),file,
+      el('h3','Scope and source'),...(practice?[]:[scope]),
+      el('p','North is up. The arrows describe segments in a dataset and ignore turn restrictions, closures, current access and travel time. Never use the game for directions.','small'),source,
+      el('p','An AI agent made this game, its code and its original illustrations. This preview contains three maps. The complete six-map edition is available to editors. No accounts or tracking. Progress lasts until you reload.','small'));
+  }
+  function list(){
+    const g=game(), items=el('div');
+    if(g.done) {
+      const steps=el('ol');
+      for(const move of g.route)steps.append(el('li',g.g.edges.get(move.id).name+' to '+blurb(g,move.to)));
+      show('route','Your return',el('p',phrase(g.route.length)+' from B to A. The target is '+g.puzzle.par+'.'),steps,button('notes','Map notes','control'));
+      return;
+    }
+    for(const arc of g.moves) {
+      const row=button('go',undefined,'row-link');
+      row.dataset.dest=arc.to;
+      const label=el('span',blurb(g,arc.to));
+      label.append(el('small',g.g.edges.get(arc.id).name+(g.hint?.to===arc.to?' · Hint':'')));
+      row.append(el('span',mark(g,arc.to),'dot-gold'),label,icon('next')); items.append(row);
+    }
+    if(!g.moves.length)items.append(el('p','No exits. Undo the last move.'));
+    show('list','Choose a move',el('p','From '+blurb(g,g.at)+'.'), items);
+  }
+  function rows(recap=false){
+    const wrap=el('div');
+    games.forEach((g,i)=>{
+      const row=button(recap?'replay':'select',undefined,'row-link'+(!recap&&i===index?' current':''));
+      row.dataset.index=i;
+      const label=el('span',g.puzzle.area);
+      const best=g.best?.length, perfect=best===g.puzzle.par;
+      label.append(el('small',best? (perfect?'Shortest route':'Best return · '+phrase(best)) :
+        (g.route.length?'In progress · '+phrase(g.route.length):'Target · '+phrase(g.puzzle.par))));
+      row.append(recap?StreetMap.mini(g):el('span',two(i+1),'micro'),label);
+      if(best)row.append(el('span',best+' / '+g.puzzle.par,'row-stat'));
+      const end=icon(perfect?'check':'next');
+      if(perfect)end.classList.add('ok');
+      row.append(end);wrap.append(row);
+    });
+    return wrap;
+  }
+  function picker(){
+    const done=games.filter(g=>g.best).length;
+    show('picker','Choose a map',el('p',done+' of '+games.length+' complete. Each map keeps your best return.','small'),rows());
+    if(done===games.length)content.append(button('recap','See results','control ink'));
+  }
+  function recap(){
+    const total=games.reduce((n,g)=>n+g.best.length,0);
+    const minimum=games.reduce((n,g)=>n+g.puzzle.par,0);
+    const optimal=games.filter(g=>g.best.length===g.puzzle.par).length;
+    const stats=el('div',undefined,'recap-total');
+    stats.append(el('strong',total+' / '+minimum),el('b','Your best total / fewest possible'));
+    show('recap',optimal===games.length?'Right on target!':'All the way back',stats,
+      el('p','On these maps, '+phrase(games.length)+' out took at least '+minimum+' to undo. You hit the target on '+optimal+' of '+games.length+'. Pick a map to play again.','small'),
+      rows(true),button('restart','Start a new run','control'));
+  }
+  const actions={
+    help,notes,list,picker,recap,undo,reset,hint,retry:reset,close:closeDialog,
+    select:b=>select(Number(b.dataset.index)), replay:b=>select(Number(b.dataset.index),true),
+    go:b=>move(b.dataset.dest),
+    next:()=>{
+      if(!game().done)return;
+      const i=LongWay.nextIndex(games,index);
+      if(i===-1)recap();else select(i);
+    },
+    restart:()=>{ games=data.cases.map(p=>new LongWay.Play(p)); select(0); }
+  };
+
+  document.addEventListener('pointerdown',()=>{focusMove=false;},{passive:true});
+  document.addEventListener('click',event=>{
+    const target=event.target.closest('button[data-act]');
+    if(target&&!target.disabled&&Object.hasOwn(actions,target.dataset.act))actions[target.dataset.act](target);
+    else if(event.target===dialog) {
+      const b=dialog.getBoundingClientRect();
+      if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)closeDialog();
+    }
+  });
+  svg.addEventListener('click',event=>{
+    const pick=event.target.closest('[data-go]');
+    if(pick)move(pick.dataset.go);
+    else if(!game().done&&event.target.closest('[data-node]')) {
+      const text='That dot is not a legal next move. Choose a gold marker.';
+      $('#message').textContent=text; announce(text);
+    }
+  });
+  function hover(event,active){
+    if(event.pointerType==='touch'||game().done)return;
+    const id=event.target.closest('[data-go]')?.dataset.go;
+    if(!id)return;
+    const marker=[...svg.querySelectorAll('.stop')].find(x=>x.dataset.go===id);
+    marker?.classList.toggle('is-hot',active);
+    if(!active || game().hint)describe();
+    else {
+      const msg=$('#message');
+      msg.replaceChildren(el('b',mark(game(),id)+' · '),game().g.nodes.get(id).label);
+    }
+  }
+  svg.addEventListener('pointerover',e=>hover(e,true));
+  svg.addEventListener('pointerout',e=>hover(e,false));
+  document.addEventListener('keydown',event=>{
+    if(event.metaKey||event.ctrlKey||event.altKey||event.isComposing)return;
+    focusMove=true;
+    if(dialog.open)return;
+    const key=event.key.toLowerCase(), g=game();
+    const stop=event.target.closest('.stop');
+    let act;
+    if(key==='z'||key==='backspace')act=undo;
+    else if(key==='r')act=reset;
+    else if(key==='?'||key==='f1')act=help;
+    else if(g.done&&(key==='n'||(key==='enter'&&!event.target.closest('button'))))act=actions.next;
+    else if(!g.done) {
+      if(key==='h')act=hint;
+      else if(stop&&(key==='enter'||key===' '))act=()=>move(stop.dataset.go);
+      else if(key==='a'||key==='b')act=()=>move(key==='a'?g.puzzle.goal:g.puzzle.start);
+      else if(/^[1-9]$/.test(key))act=()=>move(g.moves.find(m=>m.key===key)?.to);
+      else if(event.key.startsWith('Arrow'))act=()=>move(LongWay.byArrow(g.moves,event.key)?.to);
+    }
+    if(act) {event.preventDefault();if(!event.repeat)act();}
+  });
+  $('#edition').textContent='Three-map preview';
+  $('#sourceLine').textContent='Made by AI · Full six-map edition available to editors.';
+  if(practice)document.title='Practice maps · '+document.title;
+  render();
+  new ResizeObserver(()=>{
+    if(lastSize!==svg.clientWidth+'x'+svg.clientHeight) draw();
+  }).observe($('#plot'));
+})();</script>
+</body>
+</html>
