@@ -332,6 +332,16 @@ kbd{background:#eef1e9;border:1px solid #b0baae;border-radius:3px;padding:1px 4p
 }footer{flex-wrap:wrap}
 @media(max-width:760px){footer{font-size:11px;gap:4px}}
 @media(min-width:551px) and (max-height:530px){footer{font-size:10px;line-height:1.2}}
+@media(min-width:551px) and (max-width:680px) and (max-height:345px){
+ .sheet{grid-template-areas:'mast board' 'story board' 'actions board' 'credit credit'}
+ .board{align-self:start;height:calc(100svh - 12px)}
+ .plot{min-height:0}
+ .map-head{padding-block:2px;min-height:36px}
+ .map-head h2{font-size:16.5px}
+ .map-heading span{margin-top:1px}
+ .map-foot,#listMoves{min-height:30px}
+ footer{display:flex;margin-top:7px}
+}
 </style>
 </head>
 <body>
